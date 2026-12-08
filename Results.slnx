@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ArielEspinoza.Results.AspNetCore/ArielEspinoza.Results.AspNetCore.csproj" />
+    <Project Path="src/ArielEspinoza.Results.FluentValidation/ArielEspinoza.Results.FluentValidation.csproj" />
+    <Project Path="src/ArielEspinoza.Results/ArielEspinoza.Results.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ArielEspinoza.Results.Tests/ArielEspinoza.Results.Tests.csproj" />
+  </Folder>
+</Solution>

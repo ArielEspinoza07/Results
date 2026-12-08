@@ -1,0 +1,8 @@
+﻿namespace ArielEspinoza.Results;
+
+public sealed record ValidationError(IReadOnlyList<Error> Errors)
+    : Error("Validation.General", "One or more validation errors occurred.", ErrorType.Validation)
+{
+    public static ValidationError FromResults(IEnumerable<Result> results) =>
+        new(results.Where(r => r.IsFailure).SelectMany(r => r.Errors).ToArray());
+}
