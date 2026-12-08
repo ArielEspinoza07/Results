@@ -41,9 +41,9 @@ jobs:
 
       - name: Publish to GitHub Packages
         env:
-          GH_HOST: https://github.com
-          GH_USER: ${github.repository_owner}
-        run: dotnet nuget push "./nupkgs/*.nupkg" --source "https://${GH_HOST}/${GH_USER}/index.json" --api-key ${{ secrets.GITHUB_TOKEN }} --skip-duplicate
+          GH_HOST: https://nuget.pkg.github.com
+          GH_USER: ${{ github.repository_owner }}
+        run: dotnet nuget push "./nupkgs/*.nupkg" --source "${GH_HOST}/${GH_USER}/index.json" --api-key ${{ secrets.GITHUB_TOKEN }} --skip-duplicate
 
       - name: NuGet login (Trusted Publishing)
         uses: NuGet/login@v1
