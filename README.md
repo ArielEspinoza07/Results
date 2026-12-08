@@ -1,7 +1,9 @@
 # ArielEspinoza.Results
 
-[![.NET](https://shields.io)](https://microsoft.com)
-[![License: MIT](https://shields.io)](https://opensource.org)
+[![NuGet Version](https://img.shields.io)](https://nuget.org)
+[![NuGet Downloads](https://img.shields.io)](https://nuget.org)
+[![.NET](https://img.shields.io)](https://microsoft.com)
+[![License: MIT](https://img.shields.io)](https://opensource.org)
 
 A lightweight and extensible **Result pattern** ecosystem for .NET 10, built with Clean Architecture and Domain-Driven Design (DDD) in mind. It includes **Smart Enum** support for error types, multiple validation errors handling, RFC 9457 `ProblemDetails` mapping, and automatic FluentValidation integration for Minimal APIs.
 
