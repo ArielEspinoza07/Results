@@ -40,7 +40,10 @@ jobs:
         run: dotnet pack --configuration Release --no-build --output ./nupkgs -p:Version=${{ steps.get_version.outputs.VERSION }}
 
       - name: Publish to GitHub Packages
-        run: dotnet nuget push "./nupkgs/*.nupkg" --source "https://github.com/{{ github.repository_owner }}/index.json" --api-key ${{ secrets.GITHUB_TOKEN }} --skip-duplicate
+        env:
+          GH_HOST: https://github.com
+          GH_USER: ${github.repository_owner}
+        run: dotnet nuget push "./nupkgs/*.nupkg" --source "https://${GH_HOST}/${GH_USER}/index.json" --api-key ${{ secrets.GITHUB_TOKEN }} --skip-duplicate
 
       - name: NuGet login (Trusted Publishing)
         uses: NuGet/login@v1
@@ -49,7 +52,10 @@ jobs:
           user: ArielEspinoza
 
       - name: Publish to NuGet.org
-        run: dotnet nuget push "./nupkgs/*.nupkg" --source "https://nuget.org" --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }} --skip-duplicate
+        env:
+          NUGET_HOST: api.nuget.org
+          NUGET_PATH: v3/index.json
+        run: dotnet nuget push "./nupkgs/*.nupkg" --source "https://${NUGET_HOST}/${NUGET_PATH}" --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }} --skip-duplicate
       
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
