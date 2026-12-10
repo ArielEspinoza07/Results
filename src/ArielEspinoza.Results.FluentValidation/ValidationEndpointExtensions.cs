@@ -10,8 +10,24 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace ArielEspinoza.Results.FluentValidation;
 
+/// <summary>
+/// Validates Minimal API requests with FluentValidation before the endpoint handler runs.
+/// </summary>
 public static class ValidationEndpointExtensions
 {
+    /// <summary>
+    /// Validates every handler parameter that has an <see cref="IValidator{T}"/> registered in dependency
+    /// injection. If any validation fails, the handler is not called and the response is the problem details
+    /// of a <see cref="ValidationError"/> holding every failure (HTTP 400).
+    /// </summary>
+    /// <remarks>
+    /// Apply it to a single endpoint or to a route group. Which parameters are validated is decided once per
+    /// endpoint at startup from their declared types; primitives and strings are skipped, and endpoints without
+    /// registered validators get no filter at all.
+    /// </remarks>
+    /// <typeparam name="TBuilder">An endpoint or route group builder.</typeparam>
+    /// <param name="builder">The endpoint or route group to validate.</param>
+    /// <returns>The same <paramref name="builder"/>, for chaining.</returns>
     public static TBuilder WithValidation<TBuilder>(this TBuilder builder)
         where TBuilder : IEndpointConventionBuilder
     {
