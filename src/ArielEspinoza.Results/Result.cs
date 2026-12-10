@@ -5,21 +5,30 @@ public record Result
     public bool IsSuccess { get; }
     public bool IsFailure => !IsSuccess;
     public Error Error { get; }
-    public IReadOnlyList<Error> Errors { get; }
 
+    // Derived from Error instead of stored: record equality would compare a stored list by reference.
+    public IReadOnlyList<Error> Errors => IsSuccess
+        ? []
+        : Error is ValidationError validationError
+            ? validationError.Errors
+            : [Error];
 
     protected Result(bool isSuccess, Error error)
     {
-        if (isSuccess && error != Error.None || !isSuccess && error == Error.None)
-            throw new ArgumentException("Invalid error state for Result.", nameof(error));
+        ArgumentNullException.ThrowIfNull(error);
+
+        if (isSuccess && error != Error.None)
+            throw new ArgumentException("A successful result cannot carry an error.", nameof(error));
+
+        // Errors compare by value, so any error with an empty code and message equals Error.None.
+        if (!isSuccess && error == Error.None)
+            throw new ArgumentException(
+                "A failed result requires an error. Error.None, or an error with an empty code and message, "
+                + "cannot describe a failure.",
+                nameof(error));
 
         IsSuccess = isSuccess;
         Error = error;
-        Errors = error == Error.None
-            ? []
-            : error is ValidationError validationError
-                ? validationError.Errors
-                : [error];
     }
 
     public static Result Success() => new(true, Error.None);

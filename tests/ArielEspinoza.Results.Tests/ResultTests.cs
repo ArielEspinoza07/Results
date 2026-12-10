@@ -14,6 +14,54 @@ public class ResultTests
     }
 
     [Fact]
+    public void Failure_ShouldThrow_WhenErrorIsNone()
+    {
+        var ex = Assert.Throws<ArgumentException>(() => Result.Failure(Error.None));
+
+        Assert.Contains("A failed result requires an error", ex.Message);
+    }
+
+    [Fact]
+    public void Failure_ShouldExplainTheProblem_WhenErrorHasNoCode()
+    {
+        var ex = Assert.Throws<ArgumentException>(() => Result.Failure(new Error(string.Empty, string.Empty)));
+
+        Assert.Contains("code", ex.Message);
+    }
+
+    [Fact]
+    public void Failure_ShouldThrow_WhenErrorListIsEmpty()
+    {
+        Assert.Throws<ArgumentException>(() => Result.Failure(Array.Empty<Error>()));
+        Assert.Throws<ArgumentException>(() => Result.Failure<int>(Array.Empty<Error>()));
+    }
+
+    [Fact]
+    public void ImplicitOperator_ShouldThrow_WhenErrorArrayIsEmpty()
+    {
+        Assert.Throws<ArgumentException>(() => { Result _ = Array.Empty<Error>(); });
+    }
+
+    [Fact]
+    public void Errors_ShouldContainTheSingleError_WhenFailureIsNotValidation()
+    {
+        var error = Error.NotFound("Item.NotFound", "Record was not found.");
+
+        var result = Result.Failure(error);
+
+        Assert.Equal([error], result.Errors);
+    }
+
+    [Fact]
+    public void Equals_ShouldBeTrue_ForValidationFailuresWithTheSameErrors()
+    {
+        var first = Result.Failure([Error.Validation("Email", "Email is required.")]);
+        var second = Result.Failure([Error.Validation("Email", "Email is required.")]);
+
+        Assert.Equal(first, second);
+    }
+
+    [Fact]
     public void SuccessGeneric_ShouldReturnValue_WhenAccessed()
     {
         var result = Result.Success(42);
