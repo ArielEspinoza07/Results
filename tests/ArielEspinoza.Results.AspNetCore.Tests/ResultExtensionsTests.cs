@@ -44,6 +44,23 @@ public class ResultExtensionsTests
     }
 
     [Fact]
+    public void ToProblemDetails_ShouldThrow_WhenErrorIsNone()
+    {
+        Assert.Throws<ArgumentException>(() => Error.None.ToProblemDetails());
+    }
+
+    [Fact]
+    public void ToProblemDetails_ShouldNotAddErrorsExtension_WhenErrorIsNotValidation()
+    {
+        var error = Error.NotFound("Users.NotFound", "User was not found.");
+
+        var problemResult = Assert.IsType<ProblemHttpResult>(error.ToProblemDetails());
+
+        Assert.Equal(StatusCodes.Status404NotFound, problemResult.StatusCode);
+        Assert.False(problemResult.ProblemDetails.Extensions.ContainsKey("errors"));
+    }
+
+    [Fact]
     public void ToProblemDetails_ShouldThrowInvalidOperationException_WhenResultIsSuccess()
     {
         var result = Result.Success();

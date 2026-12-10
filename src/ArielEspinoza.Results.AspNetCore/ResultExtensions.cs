@@ -14,6 +14,11 @@ public static class ResultExtensions
 
     public static IResult ToProblemDetails(this Error error)
     {
+        ArgumentNullException.ThrowIfNull(error);
+
+        if (error == Error.None)
+            throw new ArgumentException("Error.None does not describe a problem.", nameof(error));
+
         Dictionary<string, object?>? extensions = null;
 
         if (error is ValidationError validationError)
