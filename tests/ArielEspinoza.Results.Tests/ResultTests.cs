@@ -1,4 +1,4 @@
-﻿namespace ArielEspinoza.Results.Tests.Results;
+﻿namespace ArielEspinoza.Results.Tests;
 
 public class ResultTests
 {

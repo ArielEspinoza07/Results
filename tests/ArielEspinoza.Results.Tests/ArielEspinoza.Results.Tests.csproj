@@ -1,25 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <IsPackable>false</IsPackable>
-  </PropertyGroup>
-
-  <ItemGroup>
-    <PackageReference Include="coverlet.collector" />
-    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
-    <PackageReference Include="Microsoft.NET.Test.Sdk" />
-    <PackageReference Include="xunit" />
-    <PackageReference Include="xunit.runner.visualstudio" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Using Include="Xunit" />
-  </ItemGroup>
-
   <ItemGroup>
     <ProjectReference Include="..\..\src\ArielEspinoza.Results\ArielEspinoza.Results.csproj" />
-    <ProjectReference Include="..\..\src\ArielEspinoza.Results.AspNetCore\ArielEspinoza.Results.AspNetCore.csproj" />
-    <ProjectReference Include="..\..\src\ArielEspinoza.Results.FluentValidation\ArielEspinoza.Results.FluentValidation.csproj" />
   </ItemGroup>
 
 </Project>

@@ -5,6 +5,8 @@
     <Project Path="src/ArielEspinoza.Results/ArielEspinoza.Results.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/ArielEspinoza.Results.AspNetCore.Tests/ArielEspinoza.Results.AspNetCore.Tests.csproj" />
+    <Project Path="tests/ArielEspinoza.Results.FluentValidation.Tests/ArielEspinoza.Results.FluentValidation.Tests.csproj" />
     <Project Path="tests/ArielEspinoza.Results.Tests/ArielEspinoza.Results.Tests.csproj" />
   </Folder>
 </Solution>

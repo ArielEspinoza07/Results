@@ -1,7 +1,5 @@
 ﻿using System.Net.Http.Json;
 
-using ArielEspinoza.Results.FluentValidation;
-
 using FluentValidation;
 
 using Microsoft.AspNetCore.Builder;
@@ -9,7 +7,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace ArielEspinoza.Results.Tests.FluentValidation;
+namespace ArielEspinoza.Results.FluentValidation.Tests;
 
 public class ValidationEndpointTests
 {

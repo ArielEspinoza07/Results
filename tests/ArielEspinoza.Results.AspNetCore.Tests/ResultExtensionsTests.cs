@@ -1,9 +1,7 @@
-﻿using ArielEspinoza.Results.AspNetCore;
-
-using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 
-namespace ArielEspinoza.Results.Tests.AspNetCore;
+namespace ArielEspinoza.Results.AspNetCore.Tests;
 
 public class ResultExtensionsTests
 {
