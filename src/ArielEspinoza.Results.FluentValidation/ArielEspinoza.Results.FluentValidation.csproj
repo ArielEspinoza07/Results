@@ -23,7 +23,7 @@
 
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <PackageReference Include="FluentValidation" Version="12.2.0" />
+    <PackageReference Include="FluentValidation" />
     <ProjectReference Include="..\ArielEspinoza.Results.AspNetCore\ArielEspinoza.Results.AspNetCore.csproj" />
     <None Include="..\..\README.md" Pack="true" PackagePath="\"/>
   </ItemGroup>
