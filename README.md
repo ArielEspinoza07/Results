@@ -41,7 +41,7 @@ public class UserService
         var user = _repository.Find(id);
 
         if (user is null)
-            return Error.NotFound("Users.NotFound", \$"User with ID {id} was not found.");
+            return Error.NotFound("Users.NotFound", $"User with ID {id} was not found.");
 
         // Implicit conversion from User to Result<User>
         return user;
@@ -72,7 +72,13 @@ return errors;
 
 ### 3. Minimal APIs & Automatic FluentValidation (`AspNetCore` + `FluentValidation`)
 
-Apply `.WithValidation()` once to a `RouteGroupBuilder` (or an individual endpoint) to automatically validate any request DTO that has a registered `IValidator<T>` in Dependency Injection:
+Apply `.WithValidation()` once to a `RouteGroupBuilder` (or an individual endpoint) to automatically validate any request DTO that has a registered `IValidator<T>` in Dependency Injection.
+
+Registering validators with `AddValidatorsFromAssemblyContaining` requires FluentValidation's DI package:
+
+```bash
+dotnet add package FluentValidation.DependencyInjectionExtensions
+```
 
 ```csharp
 using ArielEspinoza.Results;
@@ -94,7 +100,7 @@ api.MapPost("/users", async (CreateUserRequest request, UserService service) =>
     Result<Guid> result = await service.CreateAsync(request);
 
     return result.Match(
-        onSuccess: id => Results.Created(\$"/api/users/{id}", id),
+        onSuccess: id => Results.Created($"/api/users/{id}", id),
         onFailure: failure => failure.ToProblemDetails());
 });
 ```
