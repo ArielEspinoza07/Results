@@ -1,31 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-    <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <NoWarn>$(NoWarn);1591</NoWarn>
 
+  <PropertyGroup>
     <PackageId>ArielEspinoza.Results.FluentValidation</PackageId>
-    <Version>1.0.0</Version>
-    <Authors>Ariel Espinoza</Authors>
     <Description>Automatic FluentValidation endpoint filter for Minimal APIs integrated with ArielEspinoza.Results.</Description>
     <PackageTags>result;fluentvalidation;minimal-apis;aspnetcore;validation</PackageTags>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <RepositoryUrl>https://github.com/ArielEspinoza07/Results.git</RepositoryUrl>
-    <RepositoryType>git</RepositoryType>
-
-    <IncludeSymbols>true</IncludeSymbols>
-    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
-    <EmbedUntrackedSources>true</EmbedUntrackedSources>
   </PropertyGroup>
 
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="FluentValidation" />
     <ProjectReference Include="..\ArielEspinoza.Results.AspNetCore\ArielEspinoza.Results.AspNetCore.csproj" />
-    <None Include="..\..\README.md" Pack="true" PackagePath="\"/>
   </ItemGroup>
-  
+
 </Project>
