@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.WebUtilities;
 
 namespace ArielEspinoza.Results.AspNetCore;
 
@@ -23,9 +24,11 @@ public static class ResultExtensions
     }
 
     /// <summary>
-    /// Converts an error into a problem details response: <c>status</c> comes from the error type, <c>title</c>
-    /// from the code and <c>detail</c> from the message. A <see cref="ValidationError"/> also adds an
-    /// <c>errors</c> extension that groups the messages of its errors by code (usually the field name).
+    /// Converts an error into an RFC 9457 problem details response. <c>status</c> comes from the error type,
+    /// <c>title</c> is the standard reason phrase of that status (omitted when it has none), <c>detail</c> is the
+    /// message and the error code is in the <c>code</c> extension. A <see cref="ValidationError"/> becomes a
+    /// validation problem instead: its <c>errors</c> member groups the messages of its errors by code (usually
+    /// the field name), with the standard validation title and no <c>detail</c>.
     /// </summary>
     /// <param name="error">The error to describe.</param>
     /// <returns>A problem details response.</returns>
@@ -38,26 +41,30 @@ public static class ResultExtensions
         if (error == Error.None)
             throw new ArgumentException("Error.None does not describe a problem.", nameof(error));
 
-        Dictionary<string, object?>? extensions = null;
+        // RFC 9457: 'title' is a human-readable summary of the problem type; the machine-readable code is an extension.
+        var extensions = new Dictionary<string, object?> { [CodeExtension] = error.Code };
+        var statusCode = error.Type.StatusCode;
 
         if (error is ValidationError validationError)
         {
-            var errorDictionary = validationError.Errors
+            var errors = validationError.Errors
                 .GroupBy(e => e.Code)
-                .ToDictionary(
-                    g => g.Key,
-                    g => g.Select(e => e.Message).ToArray());
+                .ToDictionary(g => g.Key, g => g.Select(e => e.Message).ToArray());
 
-            extensions = new Dictionary<string, object?>
-            {
-                ["errors"] = errorDictionary
-            };
+            return Microsoft.AspNetCore.Http.Results.ValidationProblem(
+                errors,
+                statusCode: statusCode,
+                extensions: extensions);
         }
 
+        var title = ReasonPhrases.GetReasonPhrase(statusCode);
+
         return Microsoft.AspNetCore.Http.Results.Problem(
-            title: error.Code,
+            title: title.Length > 0 ? title : null,
             detail: error.Message,
-            statusCode: error.Type.StatusCode,
+            statusCode: statusCode,
             extensions: extensions);
     }
+
+    private const string CodeExtension = "code";
 }

@@ -6,58 +6,70 @@ namespace ArielEspinoza.Results.AspNetCore.Tests;
 public class ResultExtensionsTests
 {
     [Fact]
-    public void CustomSmartEnum_ShouldMapToCustomHttpStatusCode()
+    public void ToProblemDetails_ShouldUseTheStandardTitleAndPutTheCodeInAnExtension()
     {
-        var rateLimitType = new ErrorType("RateLimit", StatusCodes.Status429TooManyRequests);
-        var error = new Error("Api.RateLimit", "Too many requests.", rateLimitType);
-        Result result = error;
+        var error = Error.NotFound("Users.NotFound", "User was not found.");
 
-        var httpResult = result.ToProblemDetails();
+        var problem = Assert.IsType<ProblemHttpResult>(error.ToProblemDetails()).ProblemDetails;
 
-        var problemResult = Assert.IsType<ProblemHttpResult>(httpResult);
-        Assert.Equal(StatusCodes.Status429TooManyRequests, problemResult.StatusCode);
-        Assert.Equal("Api.RateLimit", problemResult.ProblemDetails.Title);
-        Assert.Equal("Too many requests.", problemResult.ProblemDetails.Detail);
+        Assert.Equal(StatusCodes.Status404NotFound, problem.Status);
+        Assert.Equal("Not Found", problem.Title);
+        Assert.Equal("User was not found.", problem.Detail);
+        Assert.Equal("Users.NotFound", problem.Extensions["code"]);
+        Assert.False(problem.Extensions.ContainsKey("errors"));
     }
 
     [Fact]
-    public void ToProblemDetails_ShouldGroupValidationErrors_InExtensions()
+    public void ToProblemDetails_ShouldUseTheStandardTitle_ForCustomErrorTypes()
+    {
+        var rateLimit = new ErrorType("RateLimit", StatusCodes.Status429TooManyRequests);
+        Result result = new Error("Api.RateLimit", "You have exceeded the request limit.", rateLimit);
+
+        var problem = Assert.IsType<ProblemHttpResult>(result.ToProblemDetails()).ProblemDetails;
+
+        Assert.Equal(StatusCodes.Status429TooManyRequests, problem.Status);
+        Assert.Equal("Too Many Requests", problem.Title);
+        Assert.Equal("You have exceeded the request limit.", problem.Detail);
+        Assert.Equal("Api.RateLimit", problem.Extensions["code"]);
+    }
+
+    [Fact]
+    public void ToProblemDetails_ShouldOmitTheTitle_WhenTheStatusCodeHasNoStandardReasonPhrase()
+    {
+        // 432 is unassigned, so there is no standard reason phrase to use as title.
+        var error = new Error("Api.Custom", "A custom client error.", new ErrorType("Custom", 432));
+
+        var problem = Assert.IsType<ProblemHttpResult>(error.ToProblemDetails()).ProblemDetails;
+
+        Assert.Equal(432, problem.Status);
+        Assert.Null(problem.Title);
+    }
+
+    [Fact]
+    public void ToProblemDetails_ShouldReturnValidationProblemDetails_GroupingErrorsByCode()
     {
         Result result = new[]
         {
             Error.Validation("Email", "Email is required."),
             Error.Validation("Email", "Email format is invalid."),
-            Error.Validation("Age", "Must be at least 18.")
+            Error.Validation("Age", "Must be at least 18."),
         };
 
-        var httpResult = result.ToProblemDetails();
+        var problemResult = Assert.IsType<ProblemHttpResult>(result.ToProblemDetails());
 
-        var problemResult = Assert.IsType<ProblemHttpResult>(httpResult);
-        Assert.Equal(StatusCodes.Status400BadRequest, problemResult.StatusCode);
-        Assert.True(problemResult.ProblemDetails.Extensions.ContainsKey("errors"));
-
-        var errorsDict = Assert.IsType<Dictionary<string, string[]>>(
-            problemResult.ProblemDetails.Extensions["errors"]);
-
-        Assert.Equal(2, errorsDict["Email"].Length);
-        Assert.Single(errorsDict["Age"]);
+        var problem = Assert.IsType<HttpValidationProblemDetails>(problemResult.ProblemDetails);
+        Assert.Equal(StatusCodes.Status400BadRequest, problem.Status);
+        Assert.Equal("One or more validation errors occurred.", problem.Title);
+        Assert.Null(problem.Detail);
+        Assert.Equal("Validation.General", problem.Extensions["code"]);
+        Assert.Equal(["Email is required.", "Email format is invalid."], problem.Errors["Email"]);
+        Assert.Equal(["Must be at least 18."], problem.Errors["Age"]);
     }
 
     [Fact]
     public void ToProblemDetails_ShouldThrow_WhenErrorIsNone()
     {
         Assert.Throws<ArgumentException>(() => Error.None.ToProblemDetails());
-    }
-
-    [Fact]
-    public void ToProblemDetails_ShouldNotAddErrorsExtension_WhenErrorIsNotValidation()
-    {
-        var error = Error.NotFound("Users.NotFound", "User was not found.");
-
-        var problemResult = Assert.IsType<ProblemHttpResult>(error.ToProblemDetails());
-
-        Assert.Equal(StatusCodes.Status404NotFound, problemResult.StatusCode);
-        Assert.False(problemResult.ProblemDetails.Extensions.ContainsKey("errors"));
     }
 
     [Fact]

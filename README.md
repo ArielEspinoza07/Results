@@ -105,6 +105,35 @@ api.MapPost("/users", async (CreateUserRequest request, UserService service) =>
 });
 ```
 
+### Problem details format
+
+`ToProblemDetails()` follows [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457): `title` is the standard reason phrase of the status code, `detail` is the error message, and the error code is in the `code` extension.
+
+```json
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+  "title": "Not Found",
+  "status": 404,
+  "detail": "User with ID 0f8fad5b-d9cb-469f-a165-70867728950e was not found.",
+  "code": "Users.NotFound"
+}
+```
+
+Validation errors become a validation problem, with the messages grouped by error code (usually the field name):
+
+```json
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+  "title": "One or more validation errors occurred.",
+  "status": 400,
+  "errors": {
+    "Email": ["Email is required."],
+    "Password": ["Password must be at least 8 characters long."]
+  },
+  "code": "Validation.General"
+}
+```
+
 ### 4. Extending `ErrorType` (Smart Enum)
 
 Define custom error types and HTTP status codes in any consuming project without modifying the core library:

@@ -27,8 +27,11 @@ public class ValidationEndpointTests
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         using var problem = await ReadJsonAsync(response);
+        Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
         Assert.Equal(400, problem.RootElement.GetProperty("status").GetInt32());
-        Assert.Equal("Validation.General", problem.RootElement.GetProperty("title").GetString());
+        Assert.Equal("One or more validation errors occurred.", problem.RootElement.GetProperty("title").GetString());
+        Assert.Equal("Validation.General", problem.RootElement.GetProperty("code").GetString());
+        Assert.False(problem.RootElement.TryGetProperty("detail", out _));
         var emailErrors = problem.RootElement.GetProperty("errors").GetProperty("Email");
         Assert.Contains(emailErrors.EnumerateArray(), e => e.GetString() == "'Email' must not be empty.");
     }
