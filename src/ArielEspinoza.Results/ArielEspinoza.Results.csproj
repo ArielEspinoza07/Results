@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <PackageId>ArielEspinoza.Results</PackageId>
-    <Description>Light Implementaion Result Pattern with Smart Enums and validation errors support</Description>
+    <Description>Light Implementation Result Pattern with Smart Enums and validation errors support</Description>
     <PackageTags>result;pattern;clean-architecture;ddd;error-handling</PackageTags>
   </PropertyGroup>
 
