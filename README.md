@@ -3,7 +3,7 @@
 [![CI](https://github.com/ArielEspinoza07/Results/actions/workflows/ci.yml/badge.svg)](https://github.com/ArielEspinoza07/Results/actions/workflows/ci.yml)
 [![NuGet Version](https://img.shields.io/nuget/v/ArielEspinoza.Results)](https://www.nuget.org/packages/ArielEspinoza.Results)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/ArielEspinoza.Results)](https://www.nuget.org/packages/ArielEspinoza.Results)
-[![License](https://img.shields.io/github/license/ArielEspinoza07/Results)](LICENSE)
+[![License](https://img.shields.io/github/license/ArielEspinoza07/Results)](https://github.com/ArielEspinoza07/Results/blob/main/LICENSE)
 
 A lightweight and extensible **Result pattern** ecosystem for .NET 10, built with Clean Architecture and Domain-Driven Design (DDD) in mind. It includes **Smart Enum** support for error types, multiple validation errors handling, RFC 9457 `ProblemDetails` mapping, and automatic FluentValidation integration for Minimal APIs.
 
